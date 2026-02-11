@@ -1,0 +1,65 @@
+/* 第一步：覆盖 Element Plus 变量（必须放在最前面） */
+@forward "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    "primary": (
+      "base": #c293d5,
+      "light-1": #c9a0da,
+      "light-2": #d0acde,
+      "light-3": #d7b9e3,
+      "light-4": #dec6e8,
+      "light-5": #e5d3ed,
+      "light-6": #ecdff2,
+      "light-7": #f3ecf7,
+      "light-8": #faf9fc,
+      "light-9": #ffffff,
+      "dark-1": #af84c0,
+    ),
+  )
+);
+
+/* 第二步：重新编译 Element Plus （让变量生效） */
+@use "element-plus/theme-chalk/src/button.scss" as *;
+@use "element-plus/theme-chalk/src/table.scss" as *;
+@use "element-plus/theme-chalk/src/pagination.scss" as *;
+@use "element-plus/theme-chalk/src/input.scss" as *;
+@use "element-plus/theme-chalk/src/select.scss" as *;
+@use "element-plus/theme-chalk/src/message-box.scss" as *;
+
+/* 第三步：强制全局覆盖  */
+:root {
+  // 主题色
+
+  --el-color-primary: #c293d5 !important;
+  --el-color-primary-light-1: #c9a0da !important;
+  --el-color-primary-light-2: #d0acde !important;
+  --el-color-primary-light-3: #d7b9e3 !important;
+  --el-color-primary-light-4: #dec6e8 !important;
+  --el-color-primary-light-5: #e5d3ed !important;
+  --el-color-primary-light-6: #ecdff2 !important;
+  --el-color-primary-light-7: #f3ecf7 !important;
+  --el-color-primary-light-8: #faf9fc !important;
+  --el-color-primary-light-9: #ffffff !important;
+  --el-color-primary-dark-1: #af84c0 !important;
+
+  // 按钮样式强制覆盖
+  --el-button-primary-bg-color: #c293d5 !important;
+  --el-button-primary-border-color: #c293d5 !important;
+  --el-button-primary-hover-bg-color: #c9a0da !important;
+  --el-button-primary-hover-border-color: #c9a0da !important;
+  --el-button-primary-active-bg-color: #af84c0 !important;
+  --el-button-primary-active-border-color: #af84c0 !important;
+  --el-button-active-bg-color: #af84c0 !important;
+  --el-button-active-border-color: #af84c0 !important;
+  --el-button-active-text-color: #ffffff !important;
+}
+
+.el-message-box .el-button:active {
+  color: #ffffff !important;
+  border-color: #af84c0 !important;
+  background-color: #af84c0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 第四步：自定义变量 */
+$primary-color: #c293d5;
